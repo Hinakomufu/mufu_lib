@@ -1,5 +1,5 @@
 #pragma once
-
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/geometry/line_lattice.hpp
 #include "line(ax+by=c).hpp"
 #include "../math/floor_sum/floor_sum.hpp"
 #include "../math/extend_gcd.hpp"
