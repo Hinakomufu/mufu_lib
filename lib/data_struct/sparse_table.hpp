@@ -1,5 +1,5 @@
 #pragma once
-// Sparse Table
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/data_struct/sparse_table.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
