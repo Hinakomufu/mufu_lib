@@ -1,7 +1,5 @@
 #pragma once
-
-#include <bits/stdc++.h>
-using namespace std;
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/math/div_mod_floor.hpp
 
 // floor(p/q)
 template<class T>
