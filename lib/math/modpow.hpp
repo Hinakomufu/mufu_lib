@@ -1,6 +1,5 @@
 #pragma once
-#include <bits/stdc++.h>
-using namespace std;
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/math/modpow.hpp
 
 template<class T>
 T modpow(T a,T b,T m){ // mod m of a^b
@@ -15,21 +14,13 @@ T modpow(T a,T b,T m){ // mod m of a^b
 }
 
 template<class T>
-T geometric_sum(T n,T x,T m,T& p){
-    // p=x^(n+1) mod m
-    if(m<=T(1)){
-        p=T(0);
-        return T(0);
-    }
-    if(n<T(0)){
-        p=T(1)%m;
-        return T(0);
-    }
+T geometric_sum(T n,T x,T m){ // mod of (sum of x^i [0,n])
+    if(m<=T(1)) return T(0);
+    if(n<T(0)) return T(0);
+
     T len=n+1;
-    T s=0;
-    T q=1;
-    T bs=1;
-    T bp=x%m;
+    T s=0,q=1,bs=1,bp=x%m;
+
     while(len>T(0)){
         if(len&T(1)){
             s=(s+q*bs)%m;
@@ -39,15 +30,7 @@ T geometric_sum(T n,T x,T m,T& p){
         bp=bp*bp%m;
         len>>=1;
     }
-    p=q;
     return s;
-}
-
-template<class T>
-T geometric_sum(T n,T x,T m){ // mod of (sum of x^i [0,n])
-    if(m<=T(1)) return T(0);
-    T p;
-    return geometric_sum(n,x,m,p);
 }
 
 
