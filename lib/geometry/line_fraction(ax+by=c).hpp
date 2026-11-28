@@ -1,5 +1,5 @@
 #pragma once
-//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/geometry/line(ax%2Bby%3Dc).hpp
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/geometry/line_fraction(ax%2Bby%3Dc).hpp
 #include <bits/stdc++.h>
 #include "line(ax+by=c).hpp"
 #include "../number_type/fraction.hpp"
