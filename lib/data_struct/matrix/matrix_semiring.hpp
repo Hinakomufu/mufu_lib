@@ -1,5 +1,5 @@
 #pragma once
-//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/matrix_semiring.hpp
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/data_struct/matrix/matrix_semiring.hpp
 #include <bits/stdc++.h>
 #include "matrix.hpp"
 using namespace std;
