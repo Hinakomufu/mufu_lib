@@ -1,5 +1,5 @@
 #pragma once
-//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/matrix.hpp
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/data_struct/matrix/matrix.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
