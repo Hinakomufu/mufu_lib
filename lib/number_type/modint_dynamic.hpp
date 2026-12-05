@@ -1,5 +1,5 @@
 #pragma once
-// https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/dynamic_modint.hpp
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/modint_dynamic.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
