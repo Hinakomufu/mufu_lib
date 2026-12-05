@@ -1,13 +1,11 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/fraction.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
 template<class T>
 struct fraction{
     private:
-        T num;
-        T den;
-
         void normalize(){
             if(den==T(0)){
                 num=(num>=T(0)?T(1):T(-1));
@@ -27,13 +25,13 @@ struct fraction{
         }
 
     public:
+        T num;
+        T den;
+
         fraction(T const n=T(0),T const d=T(1)): num(n), den(d){
             assert(!(n==T(0)&&d==T(0)));
             normalize();
         }
-
-        T numerator() const{ return num; }
-        T denominator() const{ return den; }
 
         // fraction / T
         fraction(const fraction&f,T const d): num(f.num), den(f.den*d){
@@ -313,6 +311,8 @@ struct fraction{
 
         template<class Int,enable_if_t<is_integral_v<Int>,int> =0>
         friend bool operator!=(Int const&x,const fraction&f){ return fraction(T(x))!=f; }
+
+        void debug(){ cout<<num<<' '<<den<<'\n'; }
 };
 
 template<class T>
