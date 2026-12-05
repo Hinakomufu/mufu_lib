@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/number_type/modint.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -24,12 +25,10 @@ struct modint{
 
     // NTT info: {max power of 2, primitive root}
     static constexpr pair<int,int> ntt_info(){
-        if(mod==120586241) return {20,74066978};
         if(mod==167772161) return {25,17};
         if(mod==469762049) return {26,30};
         if(mod==754974721) return {24,362};
         if(mod==880803841) return {23,211};
-        if(mod==943718401) return {22,663003469};
         if(mod==998244353) return {23,31};
         if(mod==1045430273) return {20,363};
         if(mod==1051721729) return {20,330};
@@ -46,9 +45,7 @@ struct modint{
         return is;
     }
 
-    friend std::ostream&operator<<(std::ostream&os,const modint&m){
-        return os<<m.v;
-    }
+    friend std::ostream&operator<<(std::ostream&os,const modint&m){ return os<<m.v; }
 
     constexpr modint&operator=(long const x){
         long y=x%mod;
@@ -58,14 +55,10 @@ struct modint{
     }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr modint operator+(T x) const{
-        return *this+modint(x);
-    }
+    constexpr modint operator+(T x) const{ return *this+modint(x); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr modint operator+(T x,const modint&m){
-        return modint(x)+m;
-    }
+    friend constexpr modint operator+(T x,const modint&m){ return modint(x)+m; }
 
     constexpr modint operator+(const modint&other) const{
         int x=v+other.v;
@@ -74,14 +67,10 @@ struct modint{
     }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr modint operator-(T x) const{
-        return *this-modint(x);
-    }
+    constexpr modint operator-(T x) const{ return *this-modint(x); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr modint operator-(T x,const modint&m){
-        return modint(x)-m;
-    }
+    friend constexpr modint operator-(T x,const modint&m){ return modint(x)-m; }
 
     constexpr modint operator-(const modint&other) const{
         int x=v-other.v;
@@ -89,19 +78,13 @@ struct modint{
         return modint(x);
     }
 
-    constexpr modint operator*(const modint&other) const{
-        return modint(1LL*v*other.v%mod);
-    }
+    constexpr modint operator*(const modint&other) const{ return modint(1LL*v*other.v%mod); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr modint operator*(T x) const{
-        return *this*modint(x);
-    }
+    constexpr modint operator*(T x) const{ return *this*modint(x); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr modint operator*(T x,const modint&m){
-        return modint(x)*m;
-    }
+    friend constexpr modint operator*(T x,const modint&m){ return modint(x)*m; }
 
     constexpr modint pow(long n) const{
         if(n<0) return inv().pow(-n);
@@ -118,19 +101,13 @@ struct modint{
         return pow(mod-2);
     }
 
-    constexpr modint operator/(const modint&other) const{
-        return *this*other.inv();
-    }
+    constexpr modint operator/(const modint&other) const{ return *this*other.inv(); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr modint operator/(T x) const{
-        return *this*modint(x).inv();
-    }
+    constexpr modint operator/(T x) const{ return *this*modint(x).inv(); }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr modint operator/(T x,const modint&m){
-        return modint(x)*m.inv();
-    }
+    friend constexpr modint operator/(T x,const modint&m){ return modint(x)*m.inv(); }
 
     constexpr modint&operator+=(const modint&other){
         v+=other.v;
@@ -177,33 +154,20 @@ struct modint{
         return tmp;
     }
 
-    friend constexpr bool operator==(const modint&a,const modint&b){
-        return a.v==b.v;
-    }
-
-    friend constexpr bool operator!=(const modint&a,const modint&b){
-        return a.v!=b.v;
-    }
+    friend constexpr bool operator==(const modint&a,const modint&b){ return a.v==b.v; }
+    friend constexpr bool operator!=(const modint&a,const modint&b){ return a.v!=b.v; }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr bool operator==(T x) const{
-        return v==x;
-    }
+    constexpr bool operator==(T x) const{ return v==x; }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    constexpr bool operator!=(T x) const{
-        return v!=x;
-    }
+    constexpr bool operator!=(T x) const{ return v!=x; }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr bool operator==(T x,const modint&m){
-        return x==m.v;
-    }
+    friend constexpr bool operator==(T x,const modint&m){ return x==m.v; }
 
     template<class T,std::enable_if_t<std::is_integral_v<T>,int> =0>
-    friend constexpr bool operator!=(T x,const modint&m){
-        return x!=m.v;
-    }
+    friend constexpr bool operator!=(T x,const modint&m){ return x!=m.v; }
 };
 
 template<class mint>
@@ -219,16 +183,12 @@ struct combination{
             inv_factorial.resize(n+1);
             power.resize(n+1);
             inv_power.resize(n+1);
-
             factorial[0]=1;
             for(long i=1;i<=n;i++) factorial[i]=factorial[i-1]*i;
-
             inv_factorial[n]=factorial[n].inv();
             for(long i=n;i>0;i--) inv_factorial[i-1]=inv_factorial[i]*i;
-
             power[0]=1;
             for(int i=1;i<=n;i++) power[i]=power[i-1]*r;
-
             inv_power[n]=power[n].inv();
             for(int i=n;i>0;i--) inv_power[i-1]=inv_power[i]*r;
         }
@@ -274,16 +234,14 @@ struct combination{
             if(n<0||r<0||r>n) return mint(0);
             if(n<=max_n)return factorial[n]*inv_factorial[n-r];
             mint res=1;
-            for(T i=0;i<r;++i){
-                res*=mint(n-i);
-            }
+            for(T i=0;i<r;++i)res*=mint(n-i);
             return res;
         }
 };
 
-using modint167772161 = modint<167772161>;
-using modint469762049 = modint<469762049>;
-using modint998244353 = modint<998244353>;
-using modint1000000007 = modint<1000000007>;
+using modint167772161=modint<167772161>;
+using modint469762049=modint<469762049>;
+using modint998244353=modint<998244353>;
+using modint1000000007=modint<1000000007>;
 
 
