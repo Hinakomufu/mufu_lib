@@ -8,7 +8,7 @@ struct Type_affine{
     Mint val;
     long len;
 
-    Type_affine(long const val_=0,long const len_=0): val(val_),len(len_) {}
+    Type_affine(long const val_=0,long const len_=1): val(val_),len(len_) {}
     static constexpr Type_affine e(){return {0,0};}
 };
 
@@ -52,6 +52,12 @@ struct Sum{
     }
 
     static F id(){ return F::id(); }
+
+    static string debug(const T& t,const string& member){
+        if(member=="val") return to_string(static_cast<long>(t.val));
+        if(member=="len") return to_string(t.len);
+        return "";
+    }
 };
 
 
