@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/segtree/normal/lazy.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -110,6 +111,15 @@ struct segtree{ // lazy operation
             }
         }
 
+        void debug(string const& member){
+            push_all(1);
+            for(int i=0;i<len;i++){
+                cout<<M::debug(value[size+i],member);
+                cout<<(i+1==len?"\n":" ");
+            }
+            if(len==0) cout<<'\n';
+        }
+
     private:
         int len;
         int size;
@@ -152,12 +162,9 @@ struct segtree{ // lazy operation
 
 };
 
-/*  template
-
-s.update_range(l,r)(mul,add);
-for debug (xxxxx->component of T):
-s.debug([](const T& t){return to_string(static_cast<long>(t.xxxxx));});
-
+/*
+    for debug (xxxxx->component of T):
+    s.debug([](const T& t){return to_string(static_cast<long>(t.xxxxx));});
 */
 
 
