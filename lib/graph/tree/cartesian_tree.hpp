@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/graph/tree/cartesian_tree.hpp
 #include <bits/stdc++.h>
 #include "../tree/tree.hpp"
 using namespace std;
@@ -74,6 +75,8 @@ struct cartesian_tree{
         int root(){ return arg_top(0,static_cast<int>(val.size())-1); }
         T top_val(int const l,int const r) const{ return val[arg_top(l,r)]; }
         pair<int,int> top_range(int const p) const{ return {left[p],right[p]}; }
+        int top_range_left(int const p) const{ return left[p]; }
+        int top_range_right(int const p) const{ return right[p]; }
         int top_range_count(int const p) const{ return right[p]-left[p]+1; }
 };
 
