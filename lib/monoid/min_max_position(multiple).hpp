@@ -24,6 +24,12 @@ struct Max_position{
     using T=Type_position<U>;
     static T f(const T&a,const T&b){ return max(a,b); }
     static T e(){ return {numeric_limits<U>::lowest()+1,-1}; }
+
+    static string debug(const T&t,const string&member){
+        if(member=="val") return to_string(t.val);
+        if(member=="idx") return to_string(t.idx);
+        return "";
+    }
 };
 
 template<typename U>
@@ -31,6 +37,12 @@ struct Min_position{
     using T=Type_position<U>;
     static T f(const T&a,const T&b){ return min(a,b); }
     static T e(){ return {numeric_limits<U>::max()-1,-1}; }
+
+    static string debug(const T&t,const string&member){
+        if(member=="val") return to_string(t.val);
+        if(member=="idx") return to_string(t.idx);
+        return "";
+    }
 };
 
 
