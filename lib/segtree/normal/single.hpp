@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/segtree/normal/single.hpp
 #include <bits/stdc++.h>
 using namespace std;
 inline long inf=1L<<60;
@@ -178,19 +179,6 @@ struct segtree{ // single element monoid
             for(int i=0;i<len;i++)cout<<val[size+i]<<(i==len-1?"\n":" ");
         }
 
-        void debug(T const limit=inf) const{
-            // print only the original array part (leaves)
-            if(limit==inf)limit/=10;
-            for(int i=0;i<len;i++){
-                T v=val[size+i];
-                if(abs(v)>=limit){
-                    if(v>=0) cout<<"inf";
-                    else cout<<"-inf";
-                } else cout<<v;
-                if(i+1<len) cout<<" ";
-            }
-            cout<<"\n";
-        }
 };
 
 /*  template
