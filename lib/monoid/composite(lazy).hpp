@@ -64,6 +64,13 @@ struct Composite{
     }
 
     static F id(){ return F::id(); }
+
+    static string debug(const T& t,const string& member){
+        if(member=="a") return to_string(static_cast<long>(t.a));
+        if(member=="b") return to_string(static_cast<long>(t.b));
+        if(member=="len") return to_string(t.len);
+        return "";
+    }
 };
 
 
