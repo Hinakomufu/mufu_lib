@@ -1,6 +1,7 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/graph/tree/tree.hpp
 #include <bits/stdc++.h>
-#include "../tree/tree_hld.hpp"
+#include "../../interior/tree_hld.hpp"
 using namespace std;
 
 template<typename T>
@@ -39,10 +40,7 @@ struct child_range{
             return *this;
         }
 
-        bool operator==(iterator const&other) const{
-            return &tr==&other.tr&&v==other.v&&idx==other.idx;
-        }
-
+        bool operator==(iterator const&other) const{ return &tr==&other.tr&&v==other.v&&idx==other.idx; }
         bool operator!=(iterator const&other) const{ return !(*this==other); }
     };
 
@@ -54,6 +52,43 @@ struct child_range{
     iterator end(){
         tr.ensure_hld_built();
         return iterator(tr,v,static_cast<int>(tr.gr[v].size()),include_heavy);
+    }
+};
+
+template<typename T>
+struct vertex_range{
+    tree_hld<T>&tr;
+    int l,r;
+    bool reversed;
+    vertex_range(tree_hld<T>& tr_,int const l_,int const r_,bool const rev):tr(tr_),l(l_),r(r_),reversed(rev){
+        tr.ensure_hld_built();
+    }
+
+    struct iterator{
+        tree_hld<T>&tr;
+        int p;
+        int step;
+
+        iterator(tree_hld<T>&tr_,int const p_,int const step_): tr(tr_), p(p_), step(step_){}
+
+        int operator*() const{ return tr.inv_pos_[p]; }
+
+        iterator&operator++(){
+            p+=step;
+            return *this;
+        }
+
+        bool operator!=(iterator const&other) const{ return p!=other.p; }
+    };
+
+    iterator begin(){
+        tr.ensure_hld_built();
+        return reversed?iterator(tr,tr.node_count-1,-1):iterator(tr,0,1);
+    }
+
+    iterator end(){
+        tr.ensure_hld_built();
+        return reversed?iterator(tr,-1,-1):iterator(tr,tr.node_count,1);
     }
 };
 
@@ -123,7 +158,7 @@ struct node_proxy{
         return tr.depth_[v];
     }
 
-    int lca(int const other) const{ return tr.lca(v,other); } // return v:tree_pos()
+    int lca(int const other) const{ return tr.lca(v,other); }           // return v:tree_pos()
     int kth_ancestor(int const k) const{ return tr.kth_ancestor(v,k); } // return v:tree_pos()
 
     int heavy_path_head(){ // return v:tree_pos()
@@ -141,6 +176,16 @@ struct node_proxy{
     child_range<T> child_nodes(bool const include_heavy=true){
         tr.ensure_hld_built();
         return child_range<T>(tr,v,include_heavy);
+    }
+
+    int child_count(){
+        tr.ensure_hld_built();
+        int res=0;
+        for(auto [u,w,eid]:tr.gr[v]){
+            if(u==tr.parent_[v]) continue;
+            res++;
+        }
+        return res;
     }
 
     bool is_ancestor(int const other){
@@ -221,8 +266,8 @@ struct path_proxy{
                 b=tr.parent_[tr.head_[b]];
             }
         }
-        if(tr.depth_[a]>=tr.depth_[b]){ if(a!=b)left.emplace_back(tr.pos_[b]+1,tr.pos_[a]); }
-        else right.emplace_back(tr.pos_[a]+1,tr.pos_[b]);
+        if(tr.depth_[a]>=tr.depth_[b]){ if(a!=b)left.emplace_back(tr.pos_[b]+1,tr.pos_[a]); } else right.emplace_back(
+            tr.pos_[a]+1,tr.pos_[b]);
         reverse(right.begin(),right.end());
         left.insert(left.end(),right.begin(),right.end());
         return left;
@@ -237,7 +282,7 @@ struct subtree_proxy{
     tree_hld<T>&tr;
     int v;
 
-    subtree_proxy(tree_hld<T>&tr_,int const v_):tr(tr_), v(v_){}
+    subtree_proxy(tree_hld<T>&tr_,int const v_): tr(tr_), v(v_){}
 
     int node_count() const{
         tr.ensure_hld_built();
@@ -260,6 +305,13 @@ struct subtree_proxy{
         return f(l,r);
     }
 
+    vertex_range<T> vertices_parent_to_child() const{
+        return vertex_range<T>(tr,tr.pos_[v],tr.pos_[v]+tr.subtree_[v],false);
+    }
+
+    vertex_range<T> vertices_child_to_parent() const{
+        return vertex_range<T>(tr,tr.pos_[v],tr.pos_[v]+tr.subtree_[v],true);
+    }
     pair<int,int> edge_range() const{ // return p:hld_pos[]
         tr.ensure_hld_built();
         int l=tr.pos_[v]+1;
@@ -307,3 +359,5 @@ subtree_proxy<T> tree_hld<T>::subtree(int const v){
     Functions that return ranges on the HLD order return HLD positions, not tree vertex indices.
     [l,r] -> return p:hld_pos[]
 */
+
+
