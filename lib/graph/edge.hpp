@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/graph/edge.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -13,6 +14,7 @@ struct edge{
 
     bool operator<(edge const&other) const{ return tie(weight,id)<tie(other.weight,other.id); }
     bool operator>(edge const&other) const{ return tie(weight,id)>tie(other.weight,other.id); }
+    bool operator==(edge const& other) const{return id==other.id;}
 };
 
 
