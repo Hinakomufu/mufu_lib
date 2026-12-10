@@ -21,6 +21,12 @@ struct Composite{
     // change depending on what to compute (sum,min,xor...)
     static T f(const T&ta,const T&tb){return{ta.a*tb.a,tb.a*ta.b+tb.b};}
     static T e(){ return T::e(); }
+
+    static string debug(const T& t,const string& member){
+        if(member=="a") return to_string(static_cast<long>(t.a));
+        if(member=="b") return to_string(static_cast<long>(t.b));
+        return "";
+    }
 };
 
 
