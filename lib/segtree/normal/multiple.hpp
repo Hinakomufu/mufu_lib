@@ -1,4 +1,5 @@
 #pragma once
+//https://github.com/Hinakomufu/mufu_lib/blob/main/lib/segtree/normal/multiple.hpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -150,15 +151,17 @@ struct segtree{ // multi element monoid
         void debug(function<string(const T&)> proj) const{
             for(int i=0;i<len;i++)cout<<proj(val[size+i])<<(i+1<len?" ":"\n");
         }
+
+        void debug(string const& member) const{
+            for(int i=0;i<len;i++){
+                cout<<M::debug((*this)(i),member);
+                cout<<(i+1==len?"\n":" ");
+            }
+            if(len==0) cout<<'\n';
+        }
 };
 
-/*  template
-
-    long t;
-    auto cond=[&](long val){ return val>=t; };
-    int i_right=s.find_right(p,cond);
-    int i_left =s.find_left(p,cond);
-
+/*
     for debug (xxxxx->component of T):
     s.debug([](const T& t){return to_string(static_cast<long>(t.xxxxx));});
 */
