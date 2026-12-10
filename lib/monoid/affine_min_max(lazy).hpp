@@ -54,6 +54,10 @@ struct Max{
     }
 
     static F id(){ return F::id(); }
+    static string debug(const T&t,const string&member){
+        if(member=="val") return to_string(t.val);
+        return "";
+    }
 };
 
 template<typename U>
@@ -82,6 +86,10 @@ struct Min{
     }
 
     static F id(){ return F::id(); }
+    static string debug(const T&t,const string&member){
+        if(member=="val") return to_string(t.val);
+        return "";
+    }
 };
 
 
