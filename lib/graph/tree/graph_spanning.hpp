@@ -14,7 +14,7 @@ struct spanning_info{
     public:
         tree_hld<T> tree;
 
-        explicit spanning_info(int n,int root,int m):graph_to_tree(m,-1),tree(n,root){}
+        explicit spanning_info(int n,int root,int const m):graph_to_tree(m,-1),tree(n,root){}
 
         int graph_edge_id(int const tree_eid) const{
             assert(0<=tree_eid&&tree_eid<static_cast<int>(tree_to_graph.size()));
@@ -49,9 +49,9 @@ struct graph_spanning{
     explicit graph_spanning(graph<T> const&g): gr(g){}
 
     spanning_info<T> dfs_tree_info(int const root=0) const{
-        assert(0<=root&&root<gr.node);
-        spanning_info res(gr.node,root,gr.edge_size);
-        vector<bool> visited(gr.node,false);
+        assert(0<=root&&root<gr.node_count);
+        spanning_info res(gr.node_count,root,gr.edge_count);
+        vector<bool> visited(gr.node_count,false);
         vector<pair<int,int>> st;
         visited[root]=true;
         st.emplace_back(root,0);
@@ -72,9 +72,9 @@ struct graph_spanning{
     }
 
     spanning_info<T> bfs_tree_info(int const root=0) const{
-        assert(0<=root&&root<gr.node);
-        spanning_info res(gr.node,root,gr.edge_size);
-        vector<bool> visited(gr.node,false);
+        assert(0<=root&&root<gr.node_count);
+        spanning_info res(gr.node_count,root,gr.edge_count);
+        vector<bool> visited(gr.node_count,false);
         queue<int> q;
         q.push(root);
         visited[root]=true;
