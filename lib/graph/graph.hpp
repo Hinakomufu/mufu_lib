@@ -6,15 +6,15 @@ using namespace std;
 
 template<typename T=long>
 struct graph{
-    int node;
-    int edge_size=0;
+    int node_count;
+    int edge_count=0;
     vector<vector<edge<T>>> next;
     vector<vector<edge<T>>> prev;
     vector<edge<T>> edges;
-    explicit graph(int const n): node(n), next(n), prev(n){}
+    explicit graph(int const n): node_count(n), next(n), prev(n){}
 
-    void add_edge(int const u,int const v,T const w=T{},bool const undirected=true){
-        int const id=edge_size++;
+    void add_edge(int const u,int const v,T const w=T{1},bool const undirected=true){
+        int const id=edge_count++;
         edges.emplace_back(u,v,w,id);
         next[u].emplace_back(u,v,w,id);
         prev[v].emplace_back(u,v,w,id);
@@ -24,15 +24,15 @@ struct graph{
         }
     }
 
-    void add_direct_edge(int const u,int const v,T const w=T{}){ add_edge(u,v,w,false); }
+    void add_direct_edge(int const u,int const v,T const w=T{1}){ add_edge(u,v,w,false); }
 
-    int edge_count(int const u) const{ return static_cast<int>(next[u].size()); }
+    int edge_degree(int const u) const{ return static_cast<int>(next[u].size()); }
 
     int bfs(int const start,vector<int>&walk,vector<int>*parent=nullptr) const{
-        if(start<0||start>=node) return -1;
-        if(walk.size()!=node) return -1;
+        if(start<0||start>=node_count) return -1;
+        if(walk.size()!=node_count) return -1;
         if(walk[start]!=-1) return -1;
-        if(parent!=nullptr&&parent->size()!=node)parent->assign(node,-1);
+        if(parent!=nullptr&&parent->size()!=node_count)parent->assign(node_count,-1);
         int res=0;
         queue<int> que;
         que.push(start);
@@ -53,16 +53,16 @@ struct graph{
     }
 
     void bfs_all(vector<int>&walk,vector<int>*parent=nullptr) const{
-        if(walk.size()!=node)walk.assign(node,-1);
-        if(parent!=nullptr)parent->assign(node,-1);
-        for(int i=0;i<node;++i)bfs(i,walk,parent);
+        if(walk.size()!=node_count)walk.assign(node_count,-1);
+        if(parent!=nullptr)parent->assign(node_count,-1);
+        for(int i=0;i<node_count;++i)bfs(i,walk,parent);
     }
 
     int dfs(int const start,vector<int>&walk,vector<int>*parent=nullptr) const{
-        if(start<0||start>=node) return -1;
-        if(walk.size()!=node) return -1;
+        if(start<0||start>=node_count) return -1;
+        if(walk.size()!=node_count) return -1;
         if(walk[start]!=-1) return -1;
-        if(parent!=nullptr&&parent->size()!=node)parent->assign(node,-1);
+        if(parent!=nullptr&&parent->size()!=node_count)parent->assign(node_count,-1);
         int res=0;
         vector<int> st;
         st.push_back(start);
@@ -83,22 +83,22 @@ struct graph{
     }
 
     void dfs_all(vector<int>&walk,vector<int>*parent=nullptr) const{
-        if(walk.size()!=node)walk.assign(node,-1);
-        if(parent!=nullptr)parent->assign(node,-1);
-        for(int i=0;i<node;++i)dfs(i,walk,parent);
+        if(walk.size()!=node_count)walk.assign(node_count,-1);
+        if(parent!=nullptr)parent->assign(node_count,-1);
+        for(int i=0;i<node_count;++i)dfs(i,walk,parent);
     }
 
     int walk_count(vector<int> const&walk) const{
         int res=0;
-        for(int i=0;i<node;++i)if(walk[i]!=-1) res++;
+        for(int i=0;i<node_count;++i)if(walk[i]!=-1) res++;
         return res;
     }
 
     vector<long> dijkstra_all(int const start,vector<int>*parent=nullptr) const{
         constexpr long INF=4e18;
-        vector<long> dist(node,INF);
-        if(start<0||start>=node) return dist;
-        if(parent!=nullptr)parent->assign(node,-1);
+        vector<long> dist(node_count,INF);
+        if(start<0||start>=node_count) return dist;
+        if(parent!=nullptr)parent->assign(node_count,-1);
         priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>> pq;
         dist[start]=0;
         pq.push({0,start});
@@ -121,10 +121,10 @@ struct graph{
 
     long dijkstra_one(int const start,int const goal,vector<int>*parent=nullptr) const{
         constexpr long INF=4e18;
-        if(start<0||start>=node) return INF;
-        if(goal<0||goal>=node) return INF;
-        vector<long> dist(node,INF);
-        if(parent!=nullptr)parent->assign(node,-1);
+        if(start<0||start>=node_count) return INF;
+        if(goal<0||goal>=node_count) return INF;
+        vector<long> dist(node_count,INF);
+        if(parent!=nullptr)parent->assign(node_count,-1);
         priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>> pq;
         dist[start]=0;
         pq.push({0,start});
@@ -149,9 +149,9 @@ struct graph{
 
     vector<long> bfs01(int const start,vector<int>*parent=nullptr) const{
         constexpr long INF=4e18;
-        vector<long> dist(node,INF);
-        if(start<0||start>=node) return dist;
-        if(parent!=nullptr)parent->assign(node,-1);
+        vector<long> dist(node_count,INF);
+        if(start<0||start>=node_count) return dist;
+        if(parent!=nullptr)parent->assign(node_count,-1);
         deque<int> dq;
         dist[start]=0;
         dq.push_front(start);
@@ -190,10 +190,10 @@ struct graph{
     }
 
     vector<int> cycle_edges() const{
-        vector<int> state(node,0);
-        vector<int> parent(node,-1);
-        vector<int> parent_edge(node,-1);
-        for(int start=0;start<node;++start){
+        vector<int> state(node_count,0);
+        vector<int> parent(node_count,-1);
+        vector<int> parent_edge(node_count,-1);
+        for(int start=0;start<node_count;++start){
             if(state[start]!=0) continue;
             vector<pair<int,int>> st;
             state[start]=1;
@@ -235,7 +235,7 @@ struct graph{
     vector<int> restore_nodes_from_edges(vector<int> const&edges_vector) const{
         int const sz=static_cast<int>(edges_vector.size());
         if(sz==0) return {};
-        for(int const eid:edges_vector)if(eid<0||eid>=edge_size) return {};
+        for(int const eid:edges_vector)if(eid<0||eid>=edge_count) return {};
         auto const [a,b]=pair{
                 edges[edges_vector[0]].from,
                 edges[edges_vector[0]].to
@@ -279,8 +279,8 @@ struct graph{
         for(int i=0;i<sz-1;++i){
             int const u=nodes_vector[i];
             int const v=nodes_vector[i+1];
-            if(u<0||u>=node) return {};
-            if(v<0||v>=node) return {};
+            if(u<0||u>=node_count) return {};
+            if(v<0||v>=node_count) return {};
             int eid=-1;
             for(auto const&e:next[u]){
                 if(e.to==v){
@@ -295,7 +295,7 @@ struct graph{
     }
 
     void debug() const{
-        for(int u=0;u<node;++u){
+        for(int u=0;u<node_count;++u){
             for(auto const&e:next[u]){
                 cout<<e.from<<" -> "<<e.to<<" : "<<e.weight<<" (id="<<e.id<<")\n";
             }
